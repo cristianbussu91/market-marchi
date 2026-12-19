@@ -49,7 +49,8 @@ async function carica(){
       let nome=(c[2]||'').trim(); let pv=(c[19]||'').trim();
       if(!nome || nome.toUpperCase().startsWith('REPARTO') || nome.toUpperCase()==='DESCRIZIONE') return;
       let prezzo=parseFloat(pv.replace('.','').replace(',','.'));
-      if(!prezzo || prezzo<=0) return;
+      if(!prezzo || prezzo<=0.10) return;
+     if(nome.toUpperCase().includes('VARI') || nome.toUpperCase().includes('IVA')) return;
       PROD.push({nome, prezzo, cat:trovaCat(nome)});
     });
   }catch(e){ document.getElementById('grid').innerHTML='<p>Metti prezzi.csv nella stessa cartella</p>'; return; }
