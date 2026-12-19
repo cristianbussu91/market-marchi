@@ -1,54 +1,62 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IL TUO MARKET</title>
+<title>Market Marchi - Spesa a domicilio</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-body{margin:0;background:#eaeded}
-header{background:#131921;color:#fff;padding:12px 16px;position:sticky;top:0;z-index:10}
-.top{display:flex;gap:12px;align-items:center;max-width:1200px;margin:auto}
-.logo{font-size:22px;font-weight:800;white-space:nowrap}.logo span{color:#febd69}
-.search{flex:1;display:flex;background:#fff;border-radius:8px;overflow:hidden;height:42px}
-.search input{flex:1;border:0;padding:0 12px;font-size:16px;outline:none}
-.search button{border:0;background:#febd69;padding:0 18px;font-size:18px;cursor:pointer}
-.cart{background:#fff;color:#111;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;white-space:nowrap}
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}body{margin:0;background:#eaeded}
+header{background:#131921;color:#fff;padding:10px 16px;position:sticky;top:0;z-index:10}
+.top{display:flex;gap:12px;align-items:center;max-width:1200px;margin:auto;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:800}.logo span{color:#febd69}.phone{font-size:14px;line-height:1.2}.phone b{font-size:16px}
+.search{flex:1;min-width:200px;display:flex;background:#fff;border-radius:8px;overflow:hidden;height:42px}
+.search input{flex:1;border:0;padding:0 12px;font-size:16px;outline:none}.search button{border:0;background:#febd69;padding:0 18px;font-size:18px;cursor:pointer}
+.cart{background:#fff;color:#111;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+.info{background:#febd69;color:#111;text-align:center;padding:8px 12px;font-size:14px;font-weight:700}
 .cats{max-width:1200px;margin:12px auto;display:flex;gap:8px;flex-wrap:wrap;padding:0 12px}
-.cats button{border:1px solid #d5d9d9;background:#fff;padding:8px 14px;border-radius:20px;cursor:pointer}
-.cats button.active{background:#131921;color:#fff}
-.grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding:0 12px 120px}
+.cats button{border:1px solid #d5d9d9;background:#fff;padding:8px 14px;border-radius:20px;cursor:pointer}.cats button.active{background:#131921;color:#fff}
+.grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding:0 12px 140px}
 .card{background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .badge{font-size:11px;color:#565959;background:#f0f2f2;padding:4px 8px;border-radius:20px;width:fit-content}
-.name{font-size:15px;font-weight:700;line-height:1.3;min-height:42px}
-.price{font-size:22px;font-weight:800}.price small{font-size:13px;color:#565959}
+.name{font-size:14px;font-weight:700;line-height:1.3;min-height:42px}.price{font-size:22px;font-weight:800}
 .add{margin-top:auto;background:#ffd814;border:0;border-radius:20px;padding:10px;cursor:pointer;font-weight:700}
-.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:12px;display:flex;justify-content:center;gap:12px;align-items:center}
-.wa{background:#25d366;border:0;padding:12px 20px;border-radius:20px;font-weight:800;cursor:pointer;font-size:16px}
+.qty{display:flex;gap:8px;align-items:center;justify-content:center}.qty button{width:32px;height:32px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:18px;cursor:pointer}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:12px;display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap}
+.wa{background:#25d366;border:0;padding:12px 20px;border-radius:20px;font-weight:800;cursor:pointer;font-size:16px}.mini{font-size:13px;color:#b12704;font-weight:700}
 </style></head><body>
-<header><div class="top"><div class="logo">IL TUO <span>MARKET</span></div>
-<div class="search"><input id="q" placeholder="Cerca prodotti..."><button onclick="filtra()">🔍</button></div>
-<div class="cart" onclick="mostraCarrello()">🛒 Carrello: <span id="n">0</span> - €<span id="tot">0.00</span></div>
-</div></header>
-<div class="cats" id="cats"></div><div class="grid" id="grid"></div>
-<div class="bar"><b>Totale: €<span id="tot2">0.00</span></b><button class="wa" onclick="ordina()">Ordina su WhatsApp</button></div>
+<header><div class="top"><div class="logo">MARKET <span>MARCHI</span></div><div class="phone">📞 Ordina al telefono<br><b>0784 52090</b></div>
+<div class="search"><input id="q" placeholder="Cerca tra 5000+ prodotti..." oninput="filtra()"><button onclick="filtra()">🔍</button></div>
+<div class="cart" onclick="mostraCarrello()">🛒 <span id="n">0</span> - €<span id="tot">0.00</span></div></div></header>
+<div class="info">🚚 Ordine minimo 30 € &nbsp;|&nbsp; Consegna GRATIS &nbsp;|&nbsp; 📞 0784 52090</div>
+<div class="cats" id="cats"></div><div id="count" style="max-width:1200px;margin:auto;padding:0 12px;color:#565959"></div><div class="grid" id="grid"></div>
+<div class="bar"><div><b>Totale: €<span id="tot2">0.00</span></b><br><span id="avviso" class="mini"></span></div><button class="wa" onclick="ordina()">Ordina su WhatsApp</button></div>
 <script>
-const PROD=[
-["COLGATE DENT.FRESH GEL 100 ML","Non Food",1.87],
-["PRIL LAVASTOVIGLIE EXC.3IN1 LIM.20T.","Non Food",5.78],
-["PAGLIERI FELCE AZZURRA SAP.LIQ.300ML","Non Food",2.20],
-["LINES SETA ULTRA ANATOMICO X10","Non Food",4.29],
-["DASH REGOLARE 46 MISURINI 3.22KG","Non Food",7.50],
-["PASTA DIVELLA PENNE ZITI N.33 500G","Generi Vari",1.09],
-["LATTE INTERO 1L","Freschi",1.45],
-["UOVA 10 PZ","Freschi",2.90],
-["PIZZA MARGHERITA 350G","Surgelati",2.99]
-];
-let cat="Tutti", carrello={};
-let cats=["Tutti","Freschi","Surgelati","Generi Vari","Non Food"];
-document.getElementById('cats').innerHTML=cats.map(c=>`<button onclick="setCat('${c}',this)" class="${c==='Tutti'?'active':''}">${c}</button>`).join('');
+let PROD=[], cat="Tutti", carrello={};
+async function carica(){
+  try{
+    let r=await fetch('prezzi.csv'); let t=await r.text();
+    let righe=t.split(/\r?\n/); let reparto="Generi Vari";
+    righe.forEach(l=>{
+      let c=l.split(';'); if(c.length<20) return;
+      let cod=(c[0]||'').trim(); let nome=(c[2]||'').trim(); let pv=(c[19]||'').trim();
+      if(!nome) return;
+      if(nome.toUpperCase().startsWith('REPARTO')){ reparto=nome.replace(/REPARTO/i,'').trim(); return; }
+      let prezzo=parseFloat(pv.replace('.','').replace(',','.'));
+      if(!prezzo || prezzo<=0) return;
+      let cat2=reparto;
+      if(/LATTE|UOVA|FORMAGGIO|YOGURT|BURRO/i.test(nome)) cat2="Freschi";
+      else if(/SURGELAT|GELATO|PIZZA/i.test(nome)) cat2="Surgelati";
+      else if(/SAPONE|DETERS|SHAMPOO|DENTIF|CARTA|PANNOLINI/i.test(nome)) cat2="Non Food";
+      PROD.push({nome, prezzo, cat:cat2});
+    });
+  }catch(e){ document.getElementById('grid').innerHTML='<p>Metti prezzi.csv nella stessa cartella di index.html</p>'; return; }
+  let cats=["Tutti",...new Set(PROD.map(p=>p.cat))];
+  document.getElementById('cats').innerHTML=cats.map(c=>`<button onclick="setCat('${c.replace(/'/g,'')}',this)" class="${c==='Tutti'?'active':''}">${c}</button>`).join('');
+  filtra();
+}
 function setCat(c,el){cat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));el.classList.add('active');filtra()}
-function filtra(){let q=document.getElementById('q').value.toUpperCase();let list=PROD.filter(p=>(cat==='Tutti'||p[1]===cat)&&p[0].includes(q));document.getElementById('grid').innerHTML=list.map((p,i)=>`<div class="card"><span class="badge">${p[1]}</span><div class="name">${p[0]}</div><div class="price">€ ${p[2].toFixed(2).replace('.',',')}</div><button class="add" onclick="add('${p[0]}',${p[2]})">Aggiungi al carrello</button></div>`).join('')||'<p style="padding:20px">Nessun prodotto trovato</p>'}
-function add(nome,prezzo){carrello[nome]=(carrello[nome]||0)+1;agg()}
-function agg(){let n=0,t=0;for(let k in carrello){let p=PROD.find(x=>x[0]===k);n+=carrello[k];t+=carrello[k]*p[2]}document.getElementById('n').textContent=n;document.getElementById('tot').textContent=t.toFixed(2);document.getElementById('tot2').textContent=t.toFixed(2)}
+function filtra(){let q=document.getElementById('q').value.toUpperCase();let list=PROD.filter(p=>(cat==='Tutti'||p.cat===cat)&&p.nome.includes(q)).slice(0,200);document.getElementById('count').textContent=list.length+' prodotti mostrati - Totale '+PROD.length+' prodotti';document.getElementById('grid').innerHTML=list.map(p=>{let qt=carrello[p.nome]||0;return `<div class="card"><span class="badge">${p.cat}</span><div class="name">${p.nome}</div><div class="price">€ ${p.prezzo.toFixed(2).replace('.',',')}</div>${qt===0?`<button class="add" onclick="add('${p.nome.replace(/'/g,"\\'")}',${p.prezzo})">Aggiungi al carrello</button>`:`<div class="qty"><button onclick="meno('${p.nome.replace(/'/g,"\\'")}')">-</button><b>${qt}</b><button onclick="add('${p.nome.replace(/'/g,"\\'")}',${p.prezzo})">+</button></div>`}</div>`}).join('')||'<p>Nessun prodotto</p>'}
+function add(n,p){carrello[n]=(carrello[n]||0)+1;agg();filtra()} function meno(n){carrello[n]--; if(carrello[n]<=0) delete carrello[n]; agg(); filtra()}
+function calc(){let t=0,n=0;for(let k in carrello){let p=PROD.find(x=>x.nome===k);n+=carrello[k];t+=carrello[k]*p.prezzo}return {t,n}}
+function agg(){let {t,n}=calc();document.getElementById('n').textContent=n;document.getElementById('tot').textContent=t.toFixed(2);document.getElementById('tot2').textContent=t.toFixed(2);document.getElementById('avviso').textContent=t>0&&t<30?`Ti mancano ${(30-t).toFixed(2)} € per il minimo di 30 €`:'✓ Minimo raggiunto - Consegna gratis'}
 function mostraCarrello(){alert(Object.entries(carrello).map(([k,v])=>v+' x '+k).join('\n')||'Carrello vuoto')}
-function ordina(){let msg='Ciao, voglio ordinare:%0A'+Object.entries(carrello).map(([k,v])=>v+' x '+k).join('%0A');window.open('https://wa.me/393000000000?text='+msg)}
-filtra();
+function ordina(){let {t}=calc();if(t<30){alert('Ordine minimo 30 €. Ti mancano '+(30-t).toFixed(2)+' €.');return;}let msg='Ciao Market Marchi, voglio ordinare:%0A'+Object.entries(carrello).map(([k,v])=>v+' x '+k).join('%0A')+'%0A%0ATOTALE: '+t.toFixed(2)+' € - Consegna gratis';window.open('https://wa.me/39078452090?text='+msg)}
+carica();
 </script></body></html>
