@@ -21,7 +21,7 @@ header{background:#131921;color:#fff;padding:10px 16px;position:sticky;top:0;z-i
 .bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:12px;display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap}
 .wa{background:#25d366;border:0;padding:12px 20px;border-radius:20px;font-weight:800;cursor:pointer;font-size:16px}.mini{font-size:13px;color:#b12704;font-weight:700}
 </style></head><body>
-<header><div class="top"><div class="logo">MARKET <span>MARCHI</span></div><div class="phone">📞 Ordina al telefono<br><b>393401971177</b></div>
+<header><div class="top"><div class="logo">MARKET <span>MARCHI</span></div><div class="phone">📞 Ordina al telefono<br><b>078452090</b></div>
 <div class="search"><input id="q" placeholder="Cerca tra 5000+ prodotti..." oninput="filtra()"><button onclick="filtra()">🔍</button></div>
 <div class="cart" onclick="mostraCarrello()">🛒 <span id="n">0</span> - €<span id="tot">0.00</span></div></div></header>
 <div class="info">🚚 Ordine minimo 30 € &nbsp;|&nbsp; Consegna GRATIS &nbsp;|&nbsp; 📞 393401971177</div>
@@ -64,6 +64,6 @@ function add(n,p){carrello[n]=(carrello[n]||0)+1;agg();filtra()} function meno(n
 function calc(){let t=0,n=0;for(let k in carrello){let p=PROD.find(x=>x.nome===k);n+=carrello[k];t+=carrello[k]*p.prezzo}return {t,n}}
 function agg(){let {t,n}=calc();document.getElementById('n').textContent=n;document.getElementById('tot').textContent=t.toFixed(2);document.getElementById('tot2').textContent=t.toFixed(2);document.getElementById('avviso').textContent=t>0&&t<30?`Ti mancano ${(30-t).toFixed(2)} € per il minimo di 30 €`:'✓ Minimo raggiunto - Consegna gratis'}
 function mostraCarrello(){alert(Object.entries(carrello).map(([k,v])=>v+' x '+k).join('\n')||'Carrello vuoto')}
-function ordina(){let {t}=calc();if(t<30){alert('Ordine minimo 30 €. Ti mancano '+(30-t).toFixed(2)+' €.');return;}let msg='Ciao Market Marchi, voglio ordinare:%0A'+Object.entries(carrello).map(([k,v])=>v+' x '+k).join('%0A')+'%0A%0ATOTALE: '+t.toFixed(2)+' € - Consegna gratis';window.open('https://wa.me/39078452090?text='+msg)}
+function ordina(){let {t}=calc();if(t<30){alert('Ordine minimo 30 €. Ti mancano '+(30-t).toFixed(2)+' €.');return;}let msg='Ciao Market Marchi, voglio ordinare:%0A'+Object.entries(carrello).map(([k,v])=>v+' x '+k).join('%0A')+'%0A%0ATOTALE: '+t.toFixed(2)+' € - Consegna gratis';window.open('https://wa.me/393401971177?text='+msg)}
 carica();
 </script></body></html>
