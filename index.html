@@ -13,9 +13,9 @@ header{background:#131921;color:#fff;padding:10px 16px;position:sticky;top:0;z-i
 .cats{max-width:1200px;margin:12px auto;display:flex;gap:8px;flex-wrap:wrap;padding:0 12px}
 .cats button{border:1px solid #d5d9d9;background:#fff;padding:8px 14px;border-radius:20px;cursor:pointer}.cats button.active{background:#131921;color:#fff}
 .grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding:0 12px 140px}
-.card{background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card{background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden}
 .badge{font-size:11px;color:#565959;background:#f0f2f2;padding:4px 8px;border-radius:20px;width:fit-content}
-.name{font-size:14px;font-weight:700;line-height:1.3;min-height:42px}.price{font-size:22px;font-weight:800}
+.name{font-size:14px;font-weight:700;line-height:1.3;word-break:break-word}.price{font-size:22px;font-weight:800}
 .add{margin-top:auto;background:#ffd814;border:0;border-radius:20px;padding:10px;cursor:pointer;font-weight:700}
 .qty{display:flex;gap:8px;align-items:center;justify-content:center}.qty button{width:32px;height:32px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:18px;cursor:pointer}
 .bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:12px;display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap}
@@ -29,26 +29,32 @@ header{background:#131921;color:#fff;padding:10px 16px;position:sticky;top:0;z-i
 <div class="bar"><div><b>Totale: €<span id="tot2">0.00</span></b><br><span id="avviso" class="mini"></span></div><button class="wa" onclick="ordina()">Ordina su WhatsApp</button></div>
 <script>
 let PROD=[], cat="Tutti", carrello={};
+function trovaCat(n){
+ n=n.toUpperCase();
+ if(/LATTE|UOVA|FORMAGGIO|YOGURT|BURRO|MOZZARELLA|RICOTTA|PROSCIUTTO|SALAME|MORTADELLA|BRESAOLA|WURSTEL|HAMBURGER|CARNE|POLLO|BISTECCA|SALSICCIA|PESCE|SALMONE|MERLUZZO/.test(n)) return "Freschi";
+ if(/SURGELAT|GELATO|PIZZA/.test(n)) return "Surgelati";
+ if(/ACQUA|COCA|FANTA|SPRITE|BIRRA|VINO|PROSECCO|SUCCO|THE |CAFFE|CAPSULE|CIALDE|BORBONE/.test(n)) return "Bevande";
+ if(/PASTA|RISO|FARINA|PANE|BISCOTT|MEREND|PAVESINI|CARAM|CIOCCOLAT|NUTELLA|MARMELLATA|OLIO|POMODORO|PELATI|TONNO|LEGUMI/.test(n)) return "Dispensa";
+ if(/SAPONE|DETERS|DETERG|DIXAN|DASH|PRIL|CIF|SMAC|CANDEGGINA|AMMORBIDENTE|BUCATO|PAVIMENTI|PIATTI|LAVASTOV/.test(n)) return "Casa e Pulizia";
+ if(/SHAMPOO|DENTIF|DENTIFRICIO|COLGATE|SAPONE|CREMA|DEODORANTE|PANNOLINI|LINES|CARTA IGIENICA|FAZZOLETTI|SALVIETTE/.test(n)) return "Cura e Persona";
+ if(/CROCCANT|CIBO CANE|CIBO GATTO|LETTERA|GATTO|CANE/.test(n)) return "Animali";
+ return "Generi Vari";
+}
 async function carica(){
   try{
     let r=await fetch('prezzi.csv'); let t=await r.text();
-    let righe=t.split(/\r?\n/); let reparto="Generi Vari";
+    let righe=t.split(/\r?\n/);
     righe.forEach(l=>{
       let c=l.split(';'); if(c.length<20) return;
-      let cod=(c[0]||'').trim(); let nome=(c[2]||'').trim(); let pv=(c[19]||'').trim();
-      if(!nome) return;
-      if(nome.toUpperCase().startsWith('REPARTO')){ reparto=nome.replace(/REPARTO/i,'').trim(); return; }
+      let nome=(c[2]||'').trim(); let pv=(c[19]||'').trim();
+      if(!nome || nome.toUpperCase().startsWith('REPARTO') || nome.toUpperCase()==='DESCRIZIONE') return;
       let prezzo=parseFloat(pv.replace('.','').replace(',','.'));
       if(!prezzo || prezzo<=0) return;
-      let cat2=reparto;
-      if(/LATTE|UOVA|FORMAGGIO|YOGURT|BURRO/i.test(nome)) cat2="Freschi";
-      else if(/SURGELAT|GELATO|PIZZA/i.test(nome)) cat2="Surgelati";
-      else if(/SAPONE|DETERS|SHAMPOO|DENTIF|CARTA|PANNOLINI/i.test(nome)) cat2="Non Food";
-      PROD.push({nome, prezzo, cat:cat2});
+      PROD.push({nome, prezzo, cat:trovaCat(nome)});
     });
-  }catch(e){ document.getElementById('grid').innerHTML='<p>Metti prezzi.csv nella stessa cartella di index.html</p>'; return; }
-  let cats=["Tutti",...new Set(PROD.map(p=>p.cat))];
-  document.getElementById('cats').innerHTML=cats.map(c=>`<button onclick="setCat('${c.replace(/'/g,'')}',this)" class="${c==='Tutti'?'active':''}">${c}</button>`).join('');
+  }catch(e){ document.getElementById('grid').innerHTML='<p>Metti prezzi.csv nella stessa cartella</p>'; return; }
+  let cats=["Tutti","Freschi","Surgelati","Bevande","Dispensa","Casa e Pulizia","Cura e Persona","Animali","Generi Vari"];
+  document.getElementById('cats').innerHTML=cats.map(c=>`<button onclick="setCat('${c}',this)" class="${c==='Tutti'?'active':''}">${c}</button>`).join('');
   filtra();
 }
 function setCat(c,el){cat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));el.classList.add('active');filtra()}
