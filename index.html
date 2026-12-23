@@ -30,6 +30,10 @@ header{background:#131921;color:#fff;padding:10px 16px;position:sticky;top:0;z-i
 <div class="bar"><div><b>Totale: €<span id="tot2">0.00</span></b><br><span id="avviso" class="mini"></span></div><button class="wa" onclick="ordina()">Ordina su WhatsApp</button></div>
 <script>
 let PROD=[], cat="Tutti", carrello={};
+  function trovaFoto(n){
+  n=n.toUpperCase();
+  if(n.includes('BARILLA')) return 'barilla.jpg';
+  return '';}
 function trovaCat(n){
  n=n.toUpperCase();
  if(/MUIRGIONI|MULLER|LATTE|UOVA|FORMAGGIO|YOGURT|BURRO|MOZZ|RICOTTA|PROSCIUTTO|SALAME|MORTADELLA|BRESAOLA|WURSTEL|CARNE|POLLO|BISTECCA|SALSICCIA|PESCE|SALMONE/.test(n)) return "Freschi";
@@ -60,7 +64,7 @@ async function carica(){
   filtra();
 }
 function setCat(c,el){cat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));el.classList.add('active');filtra()}
-function filtra(){let q=document.getElementById('q').value.toUpperCase();let list=PROD.filter(p=>(cat==='Tutti'||p.cat===cat)&&p.nome.includes(q)).slice(0,200);document.getElementById('count').textContent=list.length+' prodotti mostrati - Totale '+PROD.length+' prodotti';document.getElementById('grid').innerHTML=list.map(p=>{let qt=carrello[p.nome]||0;return `<div class="card"><span class="badge">${p.cat}</span><div class="name">${p.nome}</div><div class="price">€ ${p.prezzo.toFixed(2).replace('.',',')}</div>${qt===0?`<button class="add" onclick="add('${p.nome.replace(/'/g,"\\'")}',${p.prezzo})">Aggiungi al carrello</button>`:`<div class="qty"><button onclick="meno('${p.nome.replace(/'/g,"\\'")}')">-</button><b>${qt}</b><button onclick="add('${p.nome.replace(/'/g,"\\'")}',${p.prezzo})">+</button></div>`}</div>`}).join('')||'<p>Nessun prodotto</p>'}
+function filtra(){let q=document.getElementById('q').value.toUpperCase();let list=PROD.filter(p=>(cat==='Tutti'||p.cat===cat)&&p.nome.includes(q)).slice(0,200);document.getElementById('count').textContent=list.length+' prodotti mostrati - Totale '+PROD.length+' prodotti';document.getElementById('grid').innerHTML=list.map(p=>{let qt=carrello[p.nome]||0;let foto=trovaFoto(p.nome);return `<div class="card">${foto?`<img src="${foto}" style="width:100%;height:80px;object-fit:contain">`:''}<span class="badge">${p.cat}</span><div class="name">${p.nome}</div><div class="price">€ ${p.prezzo.toFixed(2).replace('.',',')}</div>${qt===0?`<button class="add" onclick="add('${p.nome.replace(/'/g,"\\'")}',${p.prezzo})">Aggiungi al carrello</button>`:`<div class="qty"><button onclick="meno('${p.nome.replace(/'/g,"\\'")}')">-</button><b>${qt}</b><button onclick="add('${p.nome.replace(/'/g,"\\'")}',${p.prezzo})">+</button></div>`}</div>`}).join('')||'<p>Nessun prodotto</p>'}
 function add(n,p){carrello[n]=(carrello[n]||0)+1;agg();filtra()} function meno(n){carrello[n]--; if(carrello[n]<=0) delete carrello[n]; agg(); filtra()}
 function calc(){let t=0,n=0;for(let k in carrello){let p=PROD.find(x=>x.nome===k);n+=carrello[k];t+=carrello[k]*p.prezzo}return {t,n}}
 function agg(){let {t,n}=calc();document.getElementById('n').textContent=n;document.getElementById('tot').textContent=t.toFixed(2);document.getElementById('tot2').textContent=t.toFixed(2);document.getElementById('avviso').textContent=t>0&&t<30?`Ti mancano ${(30-t).toFixed(2)} € per il minimo di 30 €`:'✓ Minimo raggiunto - Consegna gratis'}
