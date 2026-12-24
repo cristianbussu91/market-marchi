@@ -27,7 +27,7 @@ header{background:#131921;color:#fff;padding:10px 16px;position:sticky;top:0;z-i
 <div class="cart" onclick="mostraCarrello()">🛒 <span id="n">0</span> - €<span id="tot">0.00</span></div></div></header>
 <div class="info">🚚 Ordine minimo 30 € &nbsp;|&nbsp; Consegna GRATIS &nbsp;|&nbsp; 📞 393401971177</div>
 <div class="cats" id="cats"></div><div id="count" style="max-width:1200px;margin:auto;padding:0 12px;color:#565959"></div><div class="grid" id="grid"></div>
-<div class="bar"><div><b>Totale: €<span id="tot2">0.00</span></b><br><span id="avviso" class="mini"></span></div><button class="wa" onclick="ordina()">Ordina su WhatsApp</button></div>
+<div class="bar"><div><b>Totale: €<span id="tot2">0.00</span></b><br><span id="avviso" class="mini"></span></div><input id="nomeCognome" placeholder="Nome e Cognome" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px;font-size:15px"><input id="indirizzo" placeholder="Via e numero civico" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px;font-size:15px"><button class="wa" onclick="ordina()">Ordina su WhatsApp</button></div>
 <script>
 let PROD=[], cat="Tutti", carrello={};
   function trovaFoto(n){
@@ -74,6 +74,6 @@ function add(n,p){carrello[n]=(carrello[n]||0)+1;agg();filtra()} function meno(n
 function calc(){let t=0,n=0;for(let k in carrello){let p=PROD.find(x=>x.nome===k);n+=carrello[k];t+=carrello[k]*p.prezzo}return {t,n}}
 function agg(){let {t,n}=calc();document.getElementById('n').textContent=n;document.getElementById('tot').textContent=t.toFixed(2);document.getElementById('tot2').textContent=t.toFixed(2);document.getElementById('avviso').textContent=t>0&&t<30?`Ti mancano ${(30-t).toFixed(2)} € per il minimo di 30 €`:'✓ Minimo raggiunto - Consegna gratis'}
 function mostraCarrello(){alert(Object.entries(carrello).map(([k,v])=>v+' x '+k).join('\n')||'Carrello vuoto')}
-function ordina(){let {t}=calc();if(t<30){alert('Ordine minimo 30 €. Ti mancano '+(30-t).toFixed(2)+' €.');return;}let msg='Ciao Market Marchi, voglio ordinare:%0A'+Object.entries(carrello).map(([k,v])=>v+' x '+k).join('%0A')+'%0A%0ATOTALE: '+t.toFixed(2)+' € - Consegna gratis';window.open('https://wa.me/393401971177?text='+msg)}
+function ordina(){let {t}=calc();if(t<30){alert('Ordine minimo 30 €. Ti mancano '+(30-t).toFixed(2)+' €.');return;}let msg='Ciao Market Marchi, voglio ordinare:%0A'+Object.entries(carrello).map(([k,v])=>v+' x '+k).join('%0A')+'%0A%0ATOTALE: '+t.toFixed(2)+' € - Consegna gratis'+'%0A%0ANome: '+document.getElementById('nomeCognome').value+'%0AVia: '+document.getElementById('indirizzo').value;window.open('https://wa.me/393401971177?text='+msg)}
 carica();
 </script></body></html>
