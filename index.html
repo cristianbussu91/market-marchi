@@ -53,6 +53,9 @@ function trovaCat(n){
  if(/NIVEA/.test(n)) return "Non Food";
  if(/FLAUTI|PLUMCAKE/.test(n)) return "Generi Vari";
  if(/DADO|NOVI/.test(n)) return "Generi Vari";
+ if(/FARINA/.test(n)) return "Generi Vari";
+ 
+  if(/BASE PER PIZZA/.test(n)) return "Freschi";
  if(/MUIRGIONI|MULLER|LATTE|UOVA|FORMAGGIO|YOGURT|BURRO|MOZZ|RICOTTA|PROSCIUTTO|SALAME|MORTADELLA|BRESAOLA|WURSTEL|CARNE|POLLO|BISTECCA|SALSICCIA|PESCE|SALMONE/.test(n)) return "Freschi";
  if(/SURGELAT|MERLUZZO|GELATO|PIZZA|HAMBURGER/.test(n)) return "Surgelati";
  if(/ACQUA|COCA|FANTA|SPRITE|BIRRA|VINO|PROSECCO|SUCCO|THE |CAFFE|CAPSULE|CIALDE|BORBONE/.test(n)) return "Bevande";
