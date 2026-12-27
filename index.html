@@ -148,7 +148,7 @@ function aggiornaTogli(){
   divTogli.innerHTML=voci.length?
   '<div style="margin:10px 12px;background:#fff3cd;padding:12px;border-radius:12px"><b>Nel carrello dal banco:</b>'+
   voci.map(k=>'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span>'+k+' x '+carrello[k]+'</span>'+
-  '<button onclick="togliPaneNome(\''+encodeURIComponent(k)+'\')" style="padding:7px 12px;border:1px solid #c00;color:#c00;background:#fff;border-radius:9px;font-weight:bold">− Togli</button></div>').join('')+
+  '<button onclick="togliPaneNome(\''+encodeURIComponent(k).replace(/'/g,'%27')+'\')" style="padding:7px 12px;border:1px solid #c00;color:#c00;background:#fff;border-radius:9px;font-weight:bold">− Togli</button></div>').join('')+
   '</div>':'';
 }
 let aggOrig=agg;
