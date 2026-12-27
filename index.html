@@ -102,7 +102,7 @@ async function carica(){
       PROD.push({nome, prezzo, cat:trovaCat(nome)});
     });
   }catch(e){ document.getElementById('grid').innerHTML='<p>Metti prezzi.csv nella stessa cartella</p>'; return; }
-  let cats=["Tutti","Freschi","Surgelati","Bevande","Dispensa","Casa e Pulizia","Cura e Persona","Animali","Generi Vari"];
+  let cats=["Tutti","Freschi","Surgelati","Bevande","Dispensa","Casa e Pulizia","Cura e Persona","Animali","Generi Vari",'Generi vari','Banco salumi'];
   document.getElementById('cats').innerHTML=cats.map(c=>`<button onclick="setCat('${c}',this)" class="${c==='Tutti'?'active':''}">${c}</button>`).join('');
   filtra();
 }
@@ -132,4 +132,12 @@ BANCO.map(b=>'<div style="background:#fff;margin:10px 12px;padding:12px;border-r
 '</div></div>').join('');
 let grid=document.getElementById('grid');
 grid.parentNode.insertBefore(sezPane,grid);
+sezPane.style.display='none';
+let filtraOrig=filtra;
+filtra=function(){
+  filtraOrig();
+  let pane=(cat==='Banco salumi');
+  sezPane.style.display=pane?'block':'none';
+  grid.style.display=pane?'none':'';
+};
 </script> </body></html>
