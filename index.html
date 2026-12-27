@@ -46,10 +46,10 @@ let PROD=[], cat="Tutti", carrello={};
   if(n.includes('BUCATO')||n.includes('ADELE')) return 'bucatoadele.jpg';
   if(n.includes('CELLINO')) return 'cellino.jpg';  
   if(n.includes('HEAD')) return 'headshoulders.jpg';
-if(/PERUGINA/.test(n)) return "PERUGINA - Cioccolato e praline";
-if(/DIVELLA/.test(n)) return "DIVELLA - Pasta di semola di grano duro";
-if(/BALOCCO/.test(n)) return "BALOCCO - Biscotti";
-if(/GAROFALO/.test(n)) return "GAROFALO - Pasta di Gragnano IGP";
+  if(n.includes('PERUGINA')) return 'perugina.jpg';
+  if(/DIVELLA/.test(n)) return "DIVELLA - Pasta di semola di grano duro";
+  if(/BALOCCO/.test(n)) return "BALOCCO - Biscotti";
+  if(/GAROFALO/.test(n)) return "GAROFALO - Pasta di Gragnano IGP";
   return '';}
 function trovaCat(n){
  n=n.toUpperCase();
