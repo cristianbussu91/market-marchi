@@ -3,7 +3,7 @@ var BANCO = [
   {codice:"PANE002", nome:"Pane all'olio", prezzoKg:5.14, categoria:"Pane"},
   {codice:"PANE003", nome:"Pane infarinato", prezzoKg:5.14, categoria:"Pane"},
   {codice:"PANE004", nome:"Pasta dura di semola", prezzoKg:5.79, categoria:"Pane"},
-  {codice:"PANE005", nome:"Ciabatte di semola", prezzoKg:5.79, categoria:"Pane",  {codice:"AFF001", nome:"Spalla toast", prezzoKg:8.98, categoria:"Affettati"},
+  {codice:"PANE005", nome:"Ciabatte di semola", prezzoKg:5.79, categoria:"Pane",{codice:"AFF001", nome:"Spalla toast", prezzoKg:8.98, categoria:"Affettati"},
   {codice:"AFF002", nome:"Spalla cotta", prezzoKg:8.85, categoria:"Affettati"},
   {codice:"AFF003", nome:"Mortadella Negroni", prezzoKg:12.80, categoria:"Affettati"},
   {codice:"AFF004", nome:"Salame tipo sardo", prezzoKg:19.80, categoria:"Affettati"},
