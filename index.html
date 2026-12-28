@@ -102,7 +102,7 @@ async function carica(){
       PROD.push({nome, prezzo, cat:trovaCat(nome)});
     });
   }catch(e){ document.getElementById('grid').innerHTML='<p>Metti prezzi.csv nella stessa cartella</p>'; return; }
-  let cats=["Tutti","Freschi","Surgelati","Bevande","Dispensa","Casa e Pulizia","Cura e Persona","Animali","Generi Vari",'Generi vari','Banco salumi'];
+  let cats=["Tutti","Freschi","Surgelati","Bevande","Dispensa","Casa e Pulizia","Cura e Persona","Animali","Generi Vari",'Banco salumi'];
   document.getElementById('cats').innerHTML=cats.map(c=>`<button onclick="setCat('${c}',this)" class="${c==='Tutti'?'active':''}">${c}</button>`).join('');
   filtra();
 }
