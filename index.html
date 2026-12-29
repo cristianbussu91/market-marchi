@@ -79,7 +79,10 @@ function trovaCat(n){
  if(/FARINA/.test(n)) return "Generi Vari";
  if(/PERUGINA/.test(n)) return "Dispensa";
  if(/PAST\.SALE/.test(n)) return "Surgelati";
-  if(/BASE PER PIZZA/.test(n)) return "Freschi";
+ if(/BASE PER PIZZA/.test(n)) return "Freschi";
+ if(/NUVOLE SNACK|PALLINE MAIS|GRISSINI PIZZA|FUNGHI PIZZAIOLA/.test(n)) return "Dispensa";
+ if(/TEGLIA PIZZA/.test(n)) return "Non Food";
+ if(/PIZZA MARGHERITA CATERING/.test(n)) return "Freschi";
  if(/MUIRGIONI|MULLER|LATTE|UOVA|FORMAGGIO|YOGURT|BURRO|MOZZ|RICOTTA|PROSCIUTTO|SALAME|MORTADELLA|BRESAOLA|WURSTEL|CARNE|POLLO|BISTECCA|SALSICCIA|PESCE|SALMONE/.test(n)) return "Freschi";
  if(/SURGELAT|MERLUZZO|GELATO|PIZZA|HAMBURGER/.test(n)) return "Surgelati";
  if(/ACQUA|COCA|FANTA|SPRITE|BIRRA|VINO|PROSECCO|SUCCO|THE |CAFFE|CAPSULE|CIALDE|BORBONE/.test(n)) return "Bevande";
