@@ -71,6 +71,9 @@ let PROD=[], cat="Tutti", carrello={};
   return '';}
 function trovaCat(n){
  n=n.toUpperCase();
+ if(/SURG/.test(n)) return "Surgelati";
+ if(/BALCONI|QUIK UOVO/.test(n)) return "Dispensa";
+ if(/ZUPPA PESCE/.test(n)) return "Surgelati";
  if(/NEGRONI|SCAMORZA|EDAMER|YOGURT|PIZZETTE|SPECK|COTECHINO/.test(n)) return "Freschi";
  if(/PANEANGELI|VASCHETT|CAPUTO|SFOGLINE/.test(n)) return "Generi Vari";
  if(/NIVEA/.test(n)) return "Non Food";
