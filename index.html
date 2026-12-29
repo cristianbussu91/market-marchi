@@ -71,6 +71,7 @@ let PROD=[], cat="Tutti", carrello={};
   return '';}
 function trovaCat(n){
  n=n.toUpperCase();
+ if(/EUDOREX/.test(n)) return "Casa e Pulizia";
  if(/GRAN BONTA/.test(n)) return "Animali";
  if(/MONTANA CARNE LESSATA/.test(n)) return "Dispensa";
  if(/IGIENICA/.test(n)) return "Casa e Pulizia";
