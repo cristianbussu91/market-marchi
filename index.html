@@ -71,6 +71,19 @@ let PROD=[], cat="Tutti", carrello={};
   return '';}
 function trovaCat(n){
  n=n.toUpperCase();
+ if(/GRAN BONTA/.test(n)) return "Animali";
+ if(/MONTANA CARNE LESSATA/.test(n)) return "Dispensa";
+ if(/IGIENICA/.test(n)) return "Casa e Pulizia";
+ if(/PORTAUOVA/.test(n)) return "Non Food";
+ if(/SURG|FINDUS|IGELA|SOAVEGEL|PIZZETTE MIGNON|CANNELLONI DI CARNE|SCHAR PANZEROTTI/.test(n)) return "Surgelati";
+ if(/SHEBA/.test(n)) return "Animali";
+ if(/OMOG\.|PLUMCAKE|LINDOR|PAVESI TOGO|BALOCCO UOVO|QUIK UOVO|STAR BRODO|KELLOGG/.test(n)) return "Dispensa";
+ if(/BALCONI/.test(n)) return "Dispensa";
+ if(/ZUPPA PESCE/.test(n)) return "Surgelati";
+ if(/CESAR|FRISK|GOURMET|SIMBA/.test(n)) return "Animali";
+ if(/SHAMPOO|SAPONETTA|VENUS|PALMOL/.test(n)) return "Cura e Persona";
+ if(/SAIWA|MILKA|NESQUIK|NESCAFE|BARILLA CAPPELLETTI|STAR PESTO|NESTLE LATTE/.test(n)) return "Dispensa";
+ if(/PANE MORBIDO/.test(n)) return "Generi Vari";
  if(/SURG/.test(n)) return "Surgelati";
  if(/BALCONI|QUIK UOVO/.test(n)) return "Dispensa";
  if(/ZUPPA PESCE/.test(n)) return "Surgelati";
