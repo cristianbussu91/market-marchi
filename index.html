@@ -71,6 +71,10 @@ let PROD=[], cat="Tutti", carrello={};
   return '';}
 function trovaCat(n){
  n=n.toUpperCase();
+ if(/KIMBO|TWINING|LAVAZZA|STAR THE|CRASTAN|GIMOKA|BIALETTI|FOODNESS|ILLY|SUERTE|LIPTON|ATI THE|TORREF\.BUSSO|KNORR/.test(n)) return "Dispensa";
+ if(/VIPITENO YOG/.test(n)) return "Freschi";
+ if(/ORDINETT|LYSOF/.test(n)) return "Casa e Pulizia";
+ if(/HOOMEI|BORMIOLI/.test(n)) return "Non Food";
  if(/MIGLIOR GATTO/.test(n)) return "Animali";
  if(/MIL MIL|NIDRA|L ANGELICA|NEUTRODERMA|ULTRA D|LYCIA|DOLCE SAP|BILBOA/.test(n)) return "Cura e Persona";
  if(/PAVESI RINGO|PERUG\.NUVOLE|RIO MARE|VEGE INSAPORITORE|QUINOA|SACLA|VICENZI|BARILLA BAIOCCHI|BARILLA RAGU|KINDER KORNETTI|BENIAMINO/.test(n)) return "Dispensa";
