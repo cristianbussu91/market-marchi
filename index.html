@@ -71,6 +71,13 @@ let PROD=[], cat="Tutti", carrello={};
   return '';}
 function trovaCat(n){
  n=n.toUpperCase();
+  
+ if(/SUPER IRIDE/.test(n)) return "Casa e Pulizia";
+ if(/YONKERS/.test(n)) return "Dispensa";
+ if(/STOCK CREMA DI LIMONCE/.test(n)) return "Bevande";
+ if(/MC CAIN|ALGIDA|SAMMONTANA/.test(n)) return "Surgelati";
+ if(/PERFETTI FRISK/.test(n)) return "Dispensa";
+ if(/ARBOREA DOLCESARDO/.test(n)) return "Freschi";
  if(/SOFY ?PET/.test(n)) return "Animali";
  if(/CAMEO PIZZA/.test(n)) return "Surgelati";
  if(/DOVE SAPONE|VIDAL SAPONE|CLINIANS|BOROT\.SAPONE|FELCE AZZURRA SAPONE|ROBER\.SAPONE|AMATI ACETONE/.test(n)) return "Cura e Persona";
