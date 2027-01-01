@@ -144,7 +144,7 @@ let PROD=[], cat="Tutti", carrello={};
     [/\bSOLE\b/,LOGHI.sole]
   ];
   for(var i=0;i<LOGHI_MAP.length;i++){ if(LOGHI_MAP[i][0].test(n)) return LOGHI_MAP[i][1]; }
-  return 'logo.png';}
+  return '';}
 function trovaFoto(n){n=n.toUpperCase();if(typeof FOTO!=='undefined'&&FOTO[n])return FOTO[n];return trovaLogo(n);}
 function trovaCat(n){
  n=n.toUpperCase();
