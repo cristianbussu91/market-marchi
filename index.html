@@ -170,21 +170,46 @@ function mostraCarrello(){alert(Object.entries(carrello).map(([k,v])=>v+' x '+k)
 function ordina(){let {t}=calc();if(t<30){alert('Ordine minimo 30 €. Ti mancano '+(30-t).toFixed(2)+' €.');return;}let msg='Ciao Market Marchi, voglio ordinare:%0A'+Object.entries(carrello).map(([k,v])=>v+' x '+k).join('%0A')+'%0A%0ATOTALE: '+t.toFixed(2)+' € '+'%0A%0ANome: '+document.getElementById('nomeCognome').value+'%0AVia: '+document.getElementById('indirizzo').value;window.open('https://wa.me/393401971177?text='+encodeURIComponent((localStorage.getItem('tipoOrdine')=='consegna'?'🚚 CONSEGNA A DOMICILIO':'🏪 RITIRO IN NEGOZIO')+'\n\n')+msg)}
 carica();
 </script> <script src="banco.js"></script>
+<script src="banco.js"></script>
 <script>
 function aggiungiPane(codice,etti){
   let b=BANCO.find(x=>x.codice===codice);
   let nome=b.nome+' '+(etti*100)+'g circa';
   let prezzo=Math.round(b.prezzoKg*etti/10*100)/100;
-  if(!PROD.find(x=>x.nome===nome)) PROD.push({nome:nome,prezzo:prezzo,cat:'Pane'});
+  if(!PROD.find(x=>x.nome===nome)) PROD.push({nome:nome,prezzo:prezzo,cat:'Banco salumi'});
+  add(nome);
+}
+function aggiungiVaschetta(codice,n){
+  let b=BANCO.find(x=>x.codice===codice);
+  let nome=b.nome+' - '+n+(n===1?' vaschetta':' vaschette')+' circa '+(b.pesoMedio*n)+'g circa';
+  let prezzo=Math.round(b.prezzoKg*b.pesoMedio/1000*n*100)/100;
+  if(!PROD.find(x=>x.nome===nome)) PROD.push({nome:nome,prezzo:prezzo,cat:'Banco salumi'});
   add(nome);
 }
 let sezPane=document.createElement('div');
-sezPane.innerHTML='<h2 style="margin:16px 12px 4px">Pane</h2><p style="margin:0 12px 10px;color:#555">Prezzo indicativo, si pesa al banco</p>'+
-BANCO.map(b=>'<div style="background:#fff;margin:10px 12px;padding:12px;border-radius:12px">'+
-'<b>'+b.nome+'</b> <span style="float:right;color:#1a7a2e;font-weight:bold">'+b.prezzoKg.toFixed(2).replace('.',',')+' €/kg</span>'+
-'<div style="display:flex;gap:6px;margin-top:10px">'+
-[1,2,3,5,10].map(e=>'<button onclick="aggiungiPane(\''+b.codice+'\','+e+')" style="flex:1;padding:9px 2px;border:1px solid #1a7a2e;background:#fff;border-radius:9px;font-weight:bold">'+(e===10?'1 kg':e+' etti')+'<br><small>'+(b.prezzoKg*e/10).toFixed(2).replace('.',',')+' €</small></button>').join('')+
-'</div></div>').join('');
+let htmlBanco='<h2 style="margin:16px 12px 4px">Banco salumi</h2><p style="margin:0 12px 10px;color:#555">Prezzo indicativo, si pesa al banco</p>';
+let catPrec='';
+BANCO.forEach(b=>{
+  if(b.categoria!==catPrec){
+    catPrec=b.categoria;
+    htmlBanco+='<h3 style="margin:18px 12px 4px">'+catPrec+'</h3>';
+  }
+  htmlBanco+='<div style="background:#fff;margin:10px 12px;padding:12px;border-radius:12px">'+
+  '<b>'+b.nome+'</b> <span style="float:right;color:#1a7a2e;font-weight:bold">'+b.prezzoKg.toFixed(2).replace('.',',')+' €/kg</span>';
+  if(b.tipo==='vaschetta'){
+    let prezzoVasc=(b.prezzoKg*b.pesoMedio/1000).toFixed(2).replace('.',',');
+    htmlBanco+='<div style="color:#555;margin-top:4px">Vaschetta da circa '+b.pesoMin+'/'+b.pesoMax+'g - circa '+prezzoVasc+' € a vaschetta, prezzo finale a peso</div>'+
+    '<div style="display:flex;gap:6px;margin-top:10px">'+
+    [1,2,3].map(n=>'<button onclick="aggiungiVaschetta(\''+b.codice+'\','+n+')" style="flex:1;padding:9px 2px;border:1px solid #1a7a2e;background:#fff;border-radius:9px;font-weight:bold">'+n+(n===1?' vaschetta':' vaschette')+'<br><small>circa '+(b.prezzoKg*b.pesoMedio/1000*n).toFixed(2).replace('.',',')+' €</small></button>').join('')+
+    '</div>';
+  }else{
+    htmlBanco+='<div style="display:flex;gap:6px;margin-top:10px">'+
+    [1,2,3,5,10].map(e=>'<button onclick="aggiungiPane(\''+b.codice+'\','+e+')" style="flex:1;padding:9px 2px;border:1px solid #1a7a2e;background:#fff;border-radius:9px;font-weight:bold">'+(e===10?'1 kg':e+(e===1?' etto':' etti'))+'<br><small>'+(b.prezzoKg*e/10).toFixed(2).replace('.',',')+' €</small></button>').join('')+
+    '</div>';
+  }
+  htmlBanco+='</div>';
+});
+sezPane.innerHTML=htmlBanco;
 let grid=document.getElementById('grid');
 grid.parentNode.insertBefore(sezPane,grid);
 sezPane.style.display='none';
@@ -210,3 +235,4 @@ let aggOrig=agg;
 agg=function(){ aggOrig(); aggiornaTogli(); };
 aggiornaTogli();
 </script> </body></html>
+
