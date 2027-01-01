@@ -21,6 +21,7 @@ var BANCO = [
   {codice:"AFF015", nome:"Speck", prezzoKg:19.80, categoria:"Affettati"},
   {codice:"AFF016", nome:"Guanciale", prezzoKg:19.80, categoria:"Affettati"},
   {codice:"AFF017", nome:"Coppa Irgoli", prezzoKg:30.80, categoria:"Affettati"},
+  {codice:"AFF018", nome:"Salsiccia di Irgoli in vaschetta", prezzoKg:13.50, categoria:"Affettati", tipo:"vaschetta", pesoMedio:650, pesoMin:600, pesoMax:700},
   {codice:"FOR001", nome:"Filante Isa", prezzoKg:10.80, categoria:"Formaggi"},
   {codice:"FOR002", nome:"Filante Galbani", prezzoKg:12.50, categoria:"Formaggi"},
   {codice:"FOR003", nome:"Edamer senza lattosio", prezzoKg:9.80, categoria:"Formaggi"},
@@ -28,4 +29,5 @@ var BANCO = [
   {codice:"FOR005", nome:"Leerdamer", prezzoKg:16.80, categoria:"Formaggi"},
   {codice:"FOR006", nome:"Gorgonzola", prezzoKg:16.80, categoria:"Formaggi"},
   {codice:"FOR007", nome:"Provolone Lacesa", prezzoKg:16.80, categoria:"Formaggi"},
-  {codice:"FOR008", nome:"Grana Padano", prezzoKg:18.50, categoria:"formaggi"}];
+  {codice:"FOR008", nome:"Grana Padano", prezzoKg:18.50, categoria:"Formaggi"}
+];
