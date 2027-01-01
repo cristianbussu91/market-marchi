@@ -238,9 +238,10 @@ async function carica(){
       if(!prezzo || prezzo<=0.10) return;
      if(nome.toUpperCase().includes('VARI') || nome.toUpperCase().includes('IVA')) return;
      if(/PANETTONE|PANDORO|COLOMBA|UOVO DI PASQUA/.test(nome.toUpperCase())) return; // stagionali fuori stagione
-      PROD.push({nome, prezzo, cat:trovaCat(nome)});
+      let venduti=parseFloat(((c[8]||'0').trim()).replace('.','').replace(',','.'))||0; PROD.push({nome, prezzo, cat:trovaCat(nome), venduti});
     });
   }catch(e){ document.getElementById('grid').innerHTML='<p>Metti prezzi.csv nella stessa cartella</p>'; return; }
+  PROD.sort((a,b)=>b.venduti-a.venduti);
   let cats=["Tutti","Freschi","Surgelati","Bevande","Dispensa","Casa e Pulizia","Cura e Persona","Animali","Generi Vari",'Banco salumi'];
   document.getElementById('cats').innerHTML=cats.map(c=>`<button onclick="setCat('${c}',this)" class="${c==='Tutti'?'active':''}">${c}</button>`).join('');
   filtra();
