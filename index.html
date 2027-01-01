@@ -54,13 +54,14 @@ scegli(localStorage.getItem('tipoOrdine')||'ritiro');
 <option value="Non sostituire, lascia senza">Non sostituirlo, lascia senza</option>
 </select></label>
 <button class="wa" onclick="ordina()">Ordina su WhatsApp</button></div>
-<script src="foto.js?v=9"></script>
+<script src="foto.js?v=10"></script>
 <script src="loghi.js?v=5"></script>
 <script>
 let PROD=[], cat="Tutti", carrello={};
   function trovaLogo(n){
   n=n.toUpperCase();
   var LOGHI_MAP=[
+    [/DI SARD/,'cellino.jpg'],
     [/WITOR/,LOGHI.witor],
     [/PAVESI|PAVESINI/,LOGHI.pavesi],
     [/STUFFER/,LOGHI.stuffer],
