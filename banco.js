@@ -28,3 +28,4 @@ var BANCO = [
   {codice:"FOR005", nome:"Leerdamer", prezzoKg:16.80, categoria:"Formaggi"},
   {codice:"FOR006", nome:"Gorgonzola", prezzoKg:16.80, categoria:"Formaggi"},
   {codice:"FOR007", nome:"Provolone Lacesa", prezzoKg:16.80, categoria:"Formaggi"}];
+  {codice:"FOR008", nome:"Grana Padano", prezzoKg:18.50, categoria:"formaggi"},
