@@ -49,25 +49,78 @@ function scegli(tipo){
 scegli(localStorage.getItem('tipoOrdine')||'ritiro');
 </script>
 <div class="bar"><div><b>Totale: €<span id="tot2">0.00</span></b><br><span id="avviso" class="mini"></span></div><input id="nomeCognome" placeholder="Nome e Cognome" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px;font-size:15px"><input id="indirizzo" placeholder="Via e numero civico" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px;font-size:15px"><button class="wa" onclick="ordina()">Ordina su WhatsApp</button></div>
+<script src="loghi.js"></script>
 <script>
 let PROD=[], cat="Tutti", carrello={};
   function trovaFoto(n){
   n=n.toUpperCase();
-  if(n.includes('BARILLA')) return 'barilla.jpg';
-  if(n.includes('COCA')) return 'coca.jpg';
-  if(n.includes('NUTELLA')) return 'ferrero.jpg';
-  if(n.includes('LAVAZZA')) return 'lavazza.jpg';
-  if(n.includes('NIVEA')) return 'nivea.jpg';
-  if(n.includes('FANTA')) return 'fanta.jpg'; 
-  if(n.includes('MULLER')) return 'muller.jpg';
-  if(n.includes('DE CECCO')||n.includes('DECECCO')) return 'dececco.jpg';
-  if(n.includes('BUCATO')||n.includes('ADELE')) return 'bucatoadele.jpg';
-  if(n.includes('CELLINO')) return 'cellino.jpg';  
-  if(n.includes('HEAD')) return 'headshoulders.jpg';
-  if(n.includes('PERUGINA')) return 'perugina.jpg';
-  if(n.includes('DIVELLA')) return 'divella.jpg';
-  if(n.includes('BALOCCO')) return 'balocco.jpg';
-  if(n.includes('GAROFALO')) return 'garofalo.jpg';
+  var LOGHI_MAP=[
+    [/RIO MARE/,LOGHI.riomare],
+    [/DE ?CECCO/,'dececco.jpg'],
+    [/HEAD/,'headshoulders.jpg'],
+    [/BUCATO|ADELE/,'bucatoadele.jpg'],
+    [/KINDER/,LOGHI.kinder],
+    [/NUTELLA|FERRERO/,'ferrero.jpg'],
+    [/BARILLA/,'barilla.jpg'],
+    [/COCA/,'coca.jpg'],
+    [/FANTA/,'fanta.jpg'],
+    [/SPRITE/,LOGHI.sprite],
+    [/LAVAZZA/,'lavazza.jpg'],
+    [/NIVEA/,'nivea.jpg'],
+    [/MULLER/,'muller.jpg'],
+    [/CELLINO/,'cellino.jpg'],
+    [/PERUGINA/,'perugina.jpg'],
+    [/DIVELLA/,'divella.jpg'],
+    [/BALOCCO/,'balocco.jpg'],
+    [/GAROFALO/,'garofalo.jpg'],
+    [/ARBOREA/,LOGHI.arborea],
+    [/VILEDA/,LOGHI.vileda],
+    [/FINDUS/,'findus.svg'],
+    [/\bSTAR\b/,LOGHI.star],
+    [/FELCE/,LOGHI.felceazzurra],
+    [/\bACE\b/,LOGHI.ace],
+    [/\bLINES\b/,LOGHI.lines],
+    [/ELVIVE/,LOGHI.elvive],
+    [/\bDOVE\b/,LOGHI.dove],
+    [/BORBONE/,LOGHI.borbone],
+    [/\bNOVI\b/,LOGHI.novi],
+    [/ALGIDA/,LOGHI.algida],
+    [/PANEANGELI/,LOGHI.paneangeli],
+    [/DANONE/,'danone.svg'],
+    [/\bCAMEO\b/,LOGHI.cameo],
+    [/\bCIF\b/,LOGHI.cif],
+    [/SACLA/,LOGHI.sacla],
+    [/DIXAN/,LOGHI.dixan],
+    [/HARIBO/,'haribo.svg'],
+    [/KNORR/,LOGHI.knorr],
+    [/KELLOGG/,LOGHI.kelloggs],
+    [/\bILLY\b/,LOGHI.illy],
+    [/COLGATE/,LOGHI.colgate],
+    [/PAMPERS/,LOGHI.pampers],
+    [/\bDASH\b/,LOGHI.dash],
+    [/COCCOLINO/,LOGHI.coccolino],
+    [/FINISH/,LOGHI.finish],
+    [/\bREGINA\b/,'regina.svg'],
+    [/\bSMAC\b/,LOGHI.smac],
+    [/ORAL ?B/,LOGHI.oralb],
+    [/NESCAFE/,LOGHI.nescafe],
+    [/MILKA/,LOGHI.milka],
+    [/FIORENTINI/,LOGHI.fiorentini],
+    [/\bCUKI\b/,LOGHI.cuki],
+    [/NEGRONI/,LOGHI.negroni],
+    [/VIPITENO/,LOGHI.vipiteno],
+    [/SCHAR/,LOGHI.schar],
+    [/SUNSILK/,LOGHI.sunsilk],
+    [/\bVIDAL\b/,LOGHI.vidal],
+    [/\bVEGE\b/,LOGHI.vege],
+    [/POMPADOUR/,LOGHI.pompadour],
+    [/GIMOKA/,LOGHI.gimoka],
+    [/LENOR/,LOGHI.lenor],
+    [/\bPRIL\b/,LOGHI.pril],
+    [/CHANTECLAIR|CHANTECL/,LOGHI.chanteclair],
+    [/\bSOLE\b/,LOGHI.sole]
+  ];
+  for(var i=0;i<LOGHI_MAP.length;i++){ if(LOGHI_MAP[i][0].test(n)) return LOGHI_MAP[i][1]; }
   return '';}
 function trovaCat(n){
  n=n.toUpperCase();
