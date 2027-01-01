@@ -231,6 +231,7 @@ async function carica(){
       let prezzo=parseFloat(pv.replace('.','').replace(',','.'));
       if(!prezzo || prezzo<=0.10) return;
      if(nome.toUpperCase().includes('VARI') || nome.toUpperCase().includes('IVA')) return;
+     if(/PANETTONE|PANDORO|COLOMBA|UOVO DI PASQUA/.test(nome.toUpperCase())) return; // stagionali fuori stagione
       PROD.push({nome, prezzo, cat:trovaCat(nome)});
     });
   }catch(e){ document.getElementById('grid').innerHTML='<p>Metti prezzi.csv nella stessa cartella</p>'; return; }
