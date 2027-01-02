@@ -243,7 +243,7 @@ async function carica(){
     });
   }catch(e){ document.getElementById('grid').innerHTML='<p>Metti prezzi.csv nella stessa cartella</p>'; return; }
   // prodotti locali non ancora in prezzi.csv (foto scaffale 02/01/2027)
-  [['ANTICO FORNO PANE CARASAU 1 KG',10.00],['GUSANA PANE FRESA 5 PANI',22.00],['GUSANA PANE FRESA 3 PANI',14.50],['GUSANA PANE FRESA 2 PANI',11.00],['GUSANA PANE FRESA 1 PANE',6.00],['GUSANA PANE FRESA 1 PANE INTEGRALE',6.50]].forEach(function(x){if(!PROD.find(function(y){return y.nome===x[0]}))PROD.push({nome:x[0],prezzo:x[1],cat:trovaCat(x[0]),venduti:400})});
+  [['ANTICO FORNO PANE CARASAU 1 KG',10.00],['GUSANA PANE FRESA 5 PANI',22.00],['GUSANA PANE FRESA 3 PANI',14.50],['GUSANA PANE FRESA 2 PANI',11.00],['GUSANA PANE FRESA 1 PANE',6.00],['GUSANA PANE FRESA 1 PANE INTEGRALE',6.50],['GUSANA CORRIAS 950 GR',8.50]].forEach(function(x){if(!PROD.find(function(y){return y.nome===x[0]}))PROD.push({nome:x[0],prezzo:x[1],cat:trovaCat(x[0]),venduti:400})});
   PROD.forEach(function(y){if(y.nome==='DEMURTAS PANE PISTOCCU NORM.800 GR'||y.nome==='DEMURTAS PANE PISTOCCU INTEG.800 GR')y.prezzo=4.98});
   PROD.sort((a,b)=>b.venduti-a.venduti);
   let cats=["Tutti","Freschi","Surgelati","Bevande","Dispensa","Casa e Pulizia","Cura e Persona","Animali","Generi Vari",'Banco salumi'];
